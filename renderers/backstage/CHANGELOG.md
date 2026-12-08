@@ -1,5 +1,11 @@
 # @lukekaalim/act-backstage
 
+## 5.1.0
+
+### Minor Changes
+
+- a69436e: Changed the order nodes are processed in backstage to: Destroyed, Created, Updated
+
 ## 5.0.0
 
 ### Major Changes
