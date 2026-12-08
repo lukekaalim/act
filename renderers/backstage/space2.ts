@@ -163,6 +163,33 @@ export class RenderSpace2<TNode, TRootProps extends { type: string | symbol }> {
     this.newNodes.clear();
     this.needsReorder.clear();
 
+    const {
+      unlink,
+      destroy,
+      unlinkRoot,
+    } = this.builder;
+
+    for (const prev of deltas.removed.values()) {
+      const node = this.nodeByCommit.get(prev.ref.id);
+      if (node) {
+        this.nodeByCommit.delete(prev.ref.id);
+        const parent = this.findParent(prev.ref);
+        if (parent.commit && parent.node)
+          this.needsReorder.add(parent.commit.ref.id)
+
+        this.commitByNode.delete(node);
+        if (unlink && parent.node)
+          unlink(node, parent.node);
+        if (unlinkRoot && !parent.commit) {
+          const root = this.rootByCommit.get(prev.ref.id);
+          if (root)
+            unlinkRoot(node, root.element.props as TRootProps)
+        }
+        if (destroy)
+          destroy(node, prev.element);
+      }
+    }
+
     for (const next of deltas.fresh.values()) {
       if (next.element.type === specialNodeTypes.render) {
         // add render boundary
@@ -198,8 +225,6 @@ export class RenderSpace2<TNode, TRootProps extends { type: string | symbol }> {
       linkRoot,
       sort,
       update,
-      destroy,
-      unlinkRoot,
       suspend = unlink,
       unsuspend = link
     } = this.builder;
@@ -273,26 +298,6 @@ export class RenderSpace2<TNode, TRootProps extends { type: string | symbol }> {
         const root = this.rootByCommit.get(next.ref.id) as Commit2;
         if (node && root)
           update(node, next.element, null, next.ref, root.element.props as TRootProps);
-      }
-    }
-    for (const prev of deltas.removed.values()) {
-      const node = this.nodeByCommit.get(prev.ref.id);
-      if (node) {
-        this.nodeByCommit.delete(prev.ref.id);
-        const parent = this.findParent(prev.ref);
-        if (parent.commit && parent.node)
-          this.needsReorder.add(parent.commit.ref.id)
-
-        this.commitByNode.delete(node);
-        if (unlink && parent.node)
-          unlink(node, parent.node);
-        if (unlinkRoot && !parent.commit) {
-          const root = this.rootByCommit.get(prev.ref.id);
-          if (root)
-            unlinkRoot(node, root.element.props as TRootProps)
-        }
-        if (destroy)
-          destroy(node, prev.element);
       }
     }
 
