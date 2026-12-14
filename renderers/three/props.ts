@@ -3,7 +3,7 @@ import * as act from '@lukekaalim/act';
 import { PropsFromClass } from "./elements";
 
 
-export const setProps = (object: three.Object3D, props: PropsFromClass<three.Object3D>) => {
+export const setProps = <T extends three.Object3D = three.Object3D>(object: T, props: PropsFromClass<T>) => {
   if (props.position)
     object.position.copy(props.position);
   if (props.scale)
@@ -16,7 +16,18 @@ export const setProps = (object: three.Object3D, props: PropsFromClass<three.Obj
   if (props.name  !== undefined)
     object.name = props.name;
   if (props.layers)
-    object.layers = props.layers;
+    if (props.layers instanceof three.Layers)
+      object.layers = props.layers;
+    else {
+      object.layers.disableAll();
+      if (Array.isArray(props.layers))
+        for (const bit of props.layers)
+          object.layers.enable(bit);
+      else
+        for (const [key, enabled] of Object.entries(props.layers))
+          if (enabled)
+            object.layers.enable(Number(key))
+    }
 
   if (props.visible  !== undefined)
     object.visible = props.visible;

@@ -11,7 +11,7 @@ export type PropsFromClass<T extends three.Object3D> = {
   //pivot?: three.Vector3Like | null,
 
   name?: string,
-  layers?: three.Layers,
+  layers?: three.Layers | ReadonlyArray<number> | Record<number, boolean>,
 
   visible?: boolean,
   static?: boolean,
