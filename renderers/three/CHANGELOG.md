@@ -1,5 +1,12 @@
 # @lukekaalim/act-three
 
+## 8.4.0
+
+### Minor Changes
+
+- 767cacb: Allow layers to be set via an Object or Array
+- 55e7b36: Add three.sprite to Drawable list, allowing it to have custom geometry
+
 ## 8.3.1
 
 ### Patch Changes
