@@ -34,7 +34,7 @@ export type PropsFromClass<T extends three.Object3D> = {
   // Crude fix for Points, which has a fucked generic
   ref?: T extends three.Points<any, any, any> ? WriteOnlyRef<null | three.Points<any, any, any>> : WriteOnlyRef<T | null>,
 }
-  & (T extends three.Mesh | three.Points | three.Line ? DrawableProps : {})
+  & (T extends three.Mesh | three.Points | three.Line | three.Sprite ? DrawableProps : {})
   & (T extends three.Sprite ? SpriteProps : {})
   & (T extends three.Light ? LightProps : {})
   & (T extends three.Camera ? CameraProps<T> : {})
@@ -64,7 +64,8 @@ type LightProps = {
 }
 type SpriteProps = {
   center?: three.Vector2Like,
-} & DrawableProps;
+}
+
 type CameraProps<T extends three.Camera> =
   & T extends three.PerspectiveCamera ? {
     aspect?: number,

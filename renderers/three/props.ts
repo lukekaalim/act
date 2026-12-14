@@ -48,20 +48,20 @@ export const setProps = <T extends three.Object3D = three.Object3D>(object: T, p
     object.userData = props.userData;
 
   if (props.ref)
-    props.ref.set(object);
+    (props.ref as act.WriteOnlyRef<T>).set(object);
   
-  if (object instanceof three.Mesh || object instanceof three.Points || object instanceof three.Line) {
-    const meshProps = props as PropsFromClass<three.Mesh | three.Points | three.Line>;
+  if (
+       object instanceof three.Mesh
+    || object instanceof three.Points
+    || object instanceof three.Line
+    || object instanceof three.Sprite
+  ) {
+    const meshProps = props as PropsFromClass<three.Mesh | three.Points | three.Line | three.Sprite>;
+
     if (meshProps.geometry)
       object.geometry = meshProps.geometry;
     if (meshProps.material)
       object.material = meshProps.material;
-  }
-  if (object instanceof three.Sprite) {
-    const spriteProps = props as PropsFromClass<three.Sprite>;
-    if (spriteProps.material)
-      // A little bit of cheating here ;)
-      object.material = spriteProps.material as three.SpriteMaterial;
   }
 
   if (object instanceof three.PerspectiveCamera) {
