@@ -7,7 +7,7 @@ export type PropsFromClass<T extends three.Object3D> = {
   position?: three.Vector3Like,
   rotation?: three.Euler,
   quaternion?: three.QuaternionLike,
-  scale?: three.Vector3,
+  scale?: three.Vector3Like,
   //pivot?: three.Vector3Like | null,
 
   name?: string,
